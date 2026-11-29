@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🩺 Diabetes Predictor</h1>
+        <p>Sistema de análise de indicadores de saúde</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Indicadores de Saúde</h2>
+            <p>Preencha os dados abaixo para realizar uma previsão.</p>
+
+            <form id="prediction-form">
+
+                <div class="form-group">
+                    <label for="age">Idade</label>
+                    <input type="number" id="age" placeholder="Digite sua idade" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bmi">IMC (Índice de Massa Corporal)</label>
+                    <input type="number" id="bmi" step="0.1" placeholder="Ex: 25.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="highBP">Pressão alta?</label>
+                    <select id="highBP" required>
+                        <option value="">Selecione</option>
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="highChol">Colesterol alto?</label>
+                    <select id="highChol" required>
+                        <option value="">Selecione</option>
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="smoking">Você fuma?</label>
+                    <select id="smoking" required>
+                        <option value="">Selecione</option>
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="physicalActivity">Pratica atividade física?</label>
+                    <select id="physicalActivity" required>
+                        <option value="">Selecione</option>
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </div>
+
+                <button type="submit">🔍 Prever</button>
+
+            </form>
+
+            <div id="result" class="result hidden"></div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Trabalho N2 — Equipe 06 | Probabilidade e Estatística</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
