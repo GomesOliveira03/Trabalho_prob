@@ -1,0 +1,30 @@
+# Ambientes e configuracoes locais
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+
+# Notebooks e ferramentas de verificacao
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Arquivos locais do sistema e logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Artefatos de build
+build/
+dist/

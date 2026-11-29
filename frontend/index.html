@@ -21,18 +21,54 @@
             <form id="prediction-form">
 
                 <div class="form-group">
-                    <label for="age">Idade</label>
-                    <input type="number" id="age" placeholder="Digite sua idade" required>
+                    <label for="ageGroup">Faixa etária</label>
+                    <select id="ageGroup" name="ageGroup" required>
+                        <option value="">Selecione</option>
+                        <option value="1">18 a 24 anos</option>
+                        <option value="2">25 a 29 anos</option>
+                        <option value="3">30 a 34 anos</option>
+                        <option value="4">35 a 39 anos</option>
+                        <option value="5">40 a 44 anos</option>
+                        <option value="6">45 a 49 anos</option>
+                        <option value="7">50 a 54 anos</option>
+                        <option value="8">55 a 59 anos</option>
+                        <option value="9">60 a 64 anos</option>
+                        <option value="10">65 a 69 anos</option>
+                        <option value="11">70 a 74 anos</option>
+                        <option value="12">75 a 79 anos</option>
+                        <option value="13">80 anos ou mais</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sex">Sexo</label>
+                    <select id="sex" name="sex" required>
+                        <option value="">Selecione</option>
+                        <option value="0">Feminino</option>
+                        <option value="1">Masculino</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
                     <label for="bmi">IMC (Índice de Massa Corporal)</label>
-                    <input type="number" id="bmi" step="0.1" placeholder="Ex: 25.5" required>
+                    <input type="number" id="bmi" name="bmi" min="12" max="98" step="any" placeholder="Ex: 25.5" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="highBP">Pressão alta?</label>
-                    <select id="highBP" required>
+                    <label for="generalHealth">Como você avalia sua saúde geral?</label>
+                    <select id="generalHealth" name="generalHealth" required>
+                        <option value="">Selecione</option>
+                        <option value="1">Excelente</option>
+                        <option value="2">Muito boa</option>
+                        <option value="3">Boa</option>
+                        <option value="4">Regular</option>
+                        <option value="5">Ruim</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="highBP">Possui pressão alta?</label>
+                    <select id="highBP" name="highBP" required>
                         <option value="">Selecione</option>
                         <option value="1">Sim</option>
                         <option value="0">Não</option>
@@ -40,8 +76,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="highChol">Colesterol alto?</label>
-                    <select id="highChol" required>
+                    <label for="highChol">Possui colesterol alto?</label>
+                    <select id="highChol" name="highChol" required>
                         <option value="">Selecione</option>
                         <option value="1">Sim</option>
                         <option value="0">Não</option>
@@ -49,8 +85,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="smoking">Você fuma?</label>
-                    <select id="smoking" required>
+                    <label for="heartDisease">Já teve doença coronariana ou infarto?</label>
+                    <select id="heartDisease" name="heartDisease" required>
                         <option value="">Selecione</option>
                         <option value="1">Sim</option>
                         <option value="0">Não</option>
@@ -58,8 +94,17 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="physicalActivity">Pratica atividade física?</label>
-                    <select id="physicalActivity" required>
+                    <label for="difficultyWalking">Possui dificuldade para caminhar ou subir escadas?</label>
+                    <select id="difficultyWalking" name="difficultyWalking" required>
+                        <option value="">Selecione</option>
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="physicalActivity">Fez atividade física nos últimos 30 dias, fora do trabalho?</label>
+                    <select id="physicalActivity" name="physicalActivity" required>
                         <option value="">Selecione</option>
                         <option value="1">Sim</option>
                         <option value="0">Não</option>
@@ -70,7 +115,7 @@
 
             </form>
 
-            <div id="result" class="result hidden"></div>
+            <div id="result" class="result hidden" role="status"></div>
 
         </section>
     </main>

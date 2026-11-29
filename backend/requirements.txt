@@ -1,0 +1,2 @@
+-r ../modelo_treinado/requirements.txt
+Flask==3.1.3
