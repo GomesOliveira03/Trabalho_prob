@@ -19,13 +19,14 @@ class PredictionTests(unittest.TestCase):
         positive = dict.fromkeys(self.profile, 1)
         positive.update(physicalActivity=0, ageGroup=13, generalHealth=5, bmi=39.5)
         labels = ("Sem indicativo de diabetes", "Indicativo de pré-diabetes ou diabetes")
+        expected_probabilities = (0.9931425280001517, 0.7439488109725326)
         for expected, profile in enumerate((self.profile, positive)):
             with self.subTest(expected=expected):
                 response = self.client.post("/predict", json=profile)
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json["prediction"], expected)
                 self.assertEqual(response.json["label"], labels[expected])
-                self.assertGreaterEqual(response.json["probability"], 0.5)
+                self.assertAlmostEqual(response.json["probability"], expected_probabilities[expected])
                 self.assertLessEqual(response.json["probability"], 1.0)
 
     def test_rejects_invalid_inputs(self):

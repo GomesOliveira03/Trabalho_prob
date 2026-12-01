@@ -1,4 +1,3 @@
-from math import exp
 from pathlib import Path
 
 import joblib
@@ -8,7 +7,11 @@ from flask import Flask, jsonify, request
 
 ROOT = Path(__file__).resolve().parent.parent
 app = Flask(__name__, static_folder=ROOT / "frontend", static_url_path="")
-models = joblib.load(ROOT / "modelo_treinado" / "modelo_treinado.joblib")
+model_bundle = joblib.load(ROOT / "modelo_treinado" / "modelo_treinado_gnb.joblib")
+model = model_bundle["modelo"]
+feature_order = model_bundle["features"]
+threshold = model_bundle["limiar"]
+class_indices = {label: index for index, label in enumerate(model.classes_)}
 
 # Campo do JSON, coluna usada no treinamento e intervalo aceito.
 FIELDS = {
@@ -45,15 +48,11 @@ def predict():
             return jsonify(error=f"Valor inválido para {field}. Use um valor de {minimum} a {maximum}."), 400
         values[column] = value
 
-    features = pd.DataFrame([values])
-    # Combina os três modelos Naive Bayes conforme o notebook.
-    log_scores = sum(
-        model.predict_log_proba(features[model.feature_names_in_])[0]
-        for model in models.values()
-    ) - 2 * models["bnb"].class_log_prior_
+    # Mantém a ordem das variáveis usada no treinamento.
+    features = pd.DataFrame([values], columns=feature_order)
+    probabilities = model.predict_proba(features)[0]
 
-    # Comparar as pontuações logarítmicas equivale a aplicar o limiar de 50% do notebook.
-    prediction = int(log_scores[1] >= log_scores[0])
-    # Normaliza as pontuações logarítmicas combinadas e evita estouro numérico.
-    probability = 1 / (1 + exp(float(log_scores[1 - prediction] - log_scores[prediction])))
+    # Aplica o limiar da classe positiva e retorna a probabilidade da classe prevista.
+    prediction = int(probabilities[class_indices[1]] >= threshold)
+    probability = float(probabilities[class_indices[prediction]])
     return jsonify(prediction=prediction, label=LABELS[prediction], probability=probability)
