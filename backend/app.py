@@ -10,8 +10,18 @@ app = Flask(__name__, static_folder=ROOT / "frontend", static_url_path="")
 model_bundle = joblib.load(ROOT / "modelo_treinado" / "modelo_treinado_gnb.joblib")
 model = model_bundle["modelo"]
 feature_order = model_bundle["features"]
-threshold = model_bundle["limiar"]
+#threshold = model_bundle["limiar"]
+
 class_indices = {label: index for index, label in enumerate(model.classes_)}
+use_age_rule = all(
+    k in model_bundle for k in ("limiar_jovem", "limiar_padrao", "idade_corte")
+)
+if use_age_rule:
+  young_threshold = float(model_bundle["limiar_jovem"])
+  default_threshold = float(model_bundle["limiar_padrao"])
+  age_cutoff = model_bundle["idade_corte"]
+else:
+  fixed_threshold = float(model_bundle["limiar"])
 
 # Campo do JSON, coluna usada no treinamento e intervalo aceito.
 FIELDS = {
@@ -51,8 +61,22 @@ def predict():
     # Mantém a ordem das variáveis usada no treinamento.
     features = pd.DataFrame([values], columns=feature_order)
     probabilities = model.predict_proba(features)[0]
+    pos_prob = float(probabilities[class_indices[1]])
+
+    if use_age_rule:
+        if values["Idade"] <= age_cutoff:
+            applied_threshold = young_threshold
+        else:
+             applied_threshold = default_threshold
+    else:
+        applied_threshold = fixed_threshold
 
     # Aplica o limiar da classe positiva e retorna a probabilidade da classe prevista.
-    prediction = int(probabilities[class_indices[1]] >= threshold)
+    prediction = int(probabilities[class_indices[1]] >= applied_threshold)
     probability = float(probabilities[class_indices[prediction]])
-    return jsonify(prediction=prediction, label=LABELS[prediction], probability=probability)
+    return jsonify(
+    prediction=prediction,
+    label=LABELS[prediction],
+    probability=probability,
+    appliedThreshold=applied_threshold,
+)
