@@ -1,6 +1,8 @@
 import unittest
 
-from backend.app import app
+import pandas as pd
+
+from backend.app import FIELDS, app, class_indices, feature_order, model, threshold
 
 
 class PredictionTests(unittest.TestCase):
@@ -19,14 +21,24 @@ class PredictionTests(unittest.TestCase):
         positive = dict.fromkeys(self.profile, 1)
         positive.update(physicalActivity=0, ageGroup=13, generalHealth=5, bmi=39.5)
         labels = ("Sem indicativo de diabetes", "Indicativo de pré-diabetes ou diabetes")
-        expected_probabilities = (0.9931425280001517, 0.7439488109725326)
         for expected, profile in enumerate((self.profile, positive)):
             with self.subTest(expected=expected):
                 response = self.client.post("/predict", json=profile)
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json["prediction"], expected)
                 self.assertEqual(response.json["label"], labels[expected])
-                self.assertAlmostEqual(response.json["probability"], expected_probabilities[expected])
+                values = {
+                    column: profile[field]
+                    for field, (column, _, _) in FIELDS.items()
+                }
+                features = pd.DataFrame([values], columns=feature_order)
+                probabilities = model.predict_proba(features)[0]
+                predicted_class = int(probabilities[class_indices[1]] >= threshold)
+                self.assertEqual(predicted_class, expected)
+                self.assertAlmostEqual(
+                    response.json["probability"],
+                    float(probabilities[class_indices[predicted_class]]),
+                )
                 self.assertLessEqual(response.json["probability"], 1.0)
 
     def test_rejects_invalid_inputs(self):
