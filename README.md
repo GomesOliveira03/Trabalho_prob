@@ -1,5 +1,14 @@
-# Modelo treinado com Teorema de Naive Bayes
-Repositório para desenvolvimento do trabalho da disciplina de probabilidade.
+# Classificador de Diabetes com Teorema de Naive Bayes
+
+Repositório dedicado ao trabalho da disciplina de Probabilidade. O objetivo deste projeto é desenvolver e treinar um modelo de *Machine Learning* baseado no classificador **Naive Bayes**.
+
+## Objetivo do Modelo
+Treinado com dados clínicos e comportamentais de indivíduos com e sem histórico da condição, o modelo tem como finalidade estimar, a partir das respostas preenchidas no formulário, a probabilidade de uma pessoa apresentar **diabetes**, **pré-diabetes** ou **ausência da condição**.
+
+## ⚠️ Atenção
+Este sistema possui finalidade **exclusivamente acadêmica e educacional**, não devendo ser utilizado como ferramenta de triagem ou diagnóstico médico oficial. Para avaliação clínica e diagnóstico preciso, procure um profissional da área da saúde.
+
+
 
 ## Executar a aplicação
 
