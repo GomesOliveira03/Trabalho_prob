@@ -22,18 +22,10 @@ py -3.14 -m flask --app backend.app run
 
 Use o mesmo Python nos dois comandos. Sem ambiente virtual, as dependências são instaladas globalmente e podem afetar outros projetos.
 
-Abra [http://127.0.0.1:5000](http://127.0.0.1:5000), preencha o formulário e clique em **Prever**. O Flask serve a página e usa o GaussianNB do arquivo `modelo_treinado/modelo_treinado_gnb.joblib` já incluído no repositório.
+Abra [http://127.0.0.1:5000](http://127.0.0.1:5000), preencha o formulário e clique em **Prever**. O Flask serve a página e usa o Naive Bayes salvo em `modelo_treinado/modelo_treinado.joblib`.
 
 - `backend/app.py` serve o formulário e recebe os nove campos numéricos em `POST /predict`. Retorna `prediction`, `label` e `probability` (probabilidade estimada da classe prevista, entre 0 e 1) em JSON. Entradas inválidas retornam HTTP 400 e um campo `error`.
 - `frontend/` contém a página, os estilos e o código que envia o formulário e exibe a classe prevista.
 - `modelo_treinado/` contém o notebook, o modelo salvo e as versões das bibliotecas de treinamento.
 
-A classe `0` significa “Sem indicativo de diabetes” e a classe `1` significa “Indicativo de pré-diabetes ou diabetes”. O IMC aceito vai de 12 a 98, intervalo observado nos dados. O GaussianNB usa as nove variáveis do formulário e aplica o limiar salvo junto com o modelo (50%). [Base de dados CDC Diabetes Health Indicators](https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators)
-
-## Testes
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest -v
-```
-
-Sem ambiente virtual, execute `py -3.14 -m unittest -v`.
+A classe `0` significa sem indicativo e a classe `1` significa indicativo de pré-diabetes ou diabetes. O modelo atual é um CategoricalNB com IMC em 10 faixas, alpha 0.1 e limiar 0.3043, escolhido pelo F1 positivo na validação. No teste desta divisão: acurácia 79.61%, precisão 36.08%, recall 60.03%, F1 0.4508 e ROC-AUC 0.8149. A acurácia é inferior à referência de 86.07% ao prever sempre a classe majoritária; a escolha prioriza recuperar positivos e traz falsos positivos. O resultado é experimental, não diagnostica e não estima risco individual calibrado. [Base de dados CDC Diabetes Health Indicators](https://archive.ics.uci.edu/dataset/891/cdc%2Bdiabetes%2Bhealth%2Bindicators)

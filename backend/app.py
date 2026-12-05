@@ -7,7 +7,7 @@ from flask import Flask, jsonify, request
 
 ROOT = Path(__file__).resolve().parent.parent
 app = Flask(__name__, static_folder=ROOT / "frontend", static_url_path="")
-model_bundle = joblib.load(ROOT / "modelo_treinado" / "modelo_treinado_gnb.joblib")
+model_bundle = joblib.load(ROOT / "modelo_treinado" / "modelo_treinado.joblib")
 model = model_bundle["modelo"]
 feature_order = model_bundle["features"]
 threshold = model_bundle["limiar"]
